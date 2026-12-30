@@ -1,0 +1,133 @@
+{
+  "seed": 42,
+  "river_level_m": 3.4,
+  "vehicle": "truck",
+  "synthetic": true,
+  "metrics": {
+    "tp": 1051,
+    "fp": 20,
+    "fn": 185,
+    "tn": 1432,
+    "precision": 0.9813,
+    "recall": 0.8503,
+    "f1": 0.9111,
+    "iou": 0.8368,
+    "depth_mae_m": 0.074,
+    "flooded_tiles_true": 1236,
+    "flooded_area_km2": 0.772
+  },
+  "roads": {
+    "road_tiles": 126,
+    "flooded_road_tiles": 48,
+    "impassable_truck_tiles": 41,
+    "flooded_road_km": 1.2
+  },
+  "villages": [
+    {
+      "village": "Riverside",
+      "population": 840,
+      "centre": [
+        10,
+        10
+      ],
+      "flooded_tiles": 29,
+      "tiles": 29,
+      "people_exposed": 812,
+      "mean_depth_m": 1.96,
+      "mean_uncertainty": 0.09,
+      "risk_score": 1830.1,
+      "needs_recheck": false,
+      "priority": 1
+    },
+    {
+      "village": "Lowbridge",
+      "population": 620,
+      "centre": [
+        18,
+        30
+      ],
+      "flooded_tiles": 28,
+      "tiles": 29,
+      "people_exposed": 588,
+      "mean_depth_m": 1.168,
+      "mean_uncertainty": 0.151,
+      "risk_score": 852.4,
+      "needs_recheck": false,
+      "priority": 2
+    },
+    {
+      "village": "Milltown",
+      "population": 1150,
+      "centre": [
+        30,
+        18
+      ],
+      "flooded_tiles": 20,
+      "tiles": 49,
+      "people_exposed": 460,
+      "mean_depth_m": 0.497,
+      "mean_uncertainty": 0.247,
+      "risk_score": 361.5,
+      "needs_recheck": false,
+      "priority": 3
+    },
+    {
+      "village": "Hillcrest",
+      "population": 430,
+      "centre": [
+        48,
+        32
+      ],
+      "flooded_tiles": 0,
+      "tiles": 29,
+      "people_exposed": 0,
+      "mean_depth_m": 0.0,
+      "mean_uncertainty": 0.13,
+      "risk_score": 0.0,
+      "needs_recheck": false,
+      "priority": 4
+    },
+    {
+      "village": "Depot Town",
+      "population": 510,
+      "centre": [
+        58,
+        6
+      ],
+      "flooded_tiles": 0,
+      "tiles": 29,
+      "people_exposed": 0,
+      "mean_depth_m": 0.0,
+      "mean_uncertainty": 0.124,
+      "risk_score": 0.0,
+      "needs_recheck": false,
+      "priority": 5
+    }
+  ],
+  "depot": [
+    60,
+    4
+  ],
+  "target_village": "Riverside",
+  "safe_route": {
+    "tiles": 46,
+    "distance_m": 1125,
+    "max_depth_m": 0.571,
+    "flooded_metres": 50,
+    "mean_depth_m": 0.021
+  },
+  "route_mode": "staging+boat",
+  "staging": [
+    21,
+    10
+  ],
+  "boat_metres": 275,
+  "naive_route": {
+    "tiles": 57,
+    "distance_m": 1400,
+    "max_depth_m": 2.183,
+    "flooded_metres": 400,
+    "mean_depth_m": 0.415
+  },
+  "runtime_ms": 58.0
+}
