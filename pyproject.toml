@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "floodroute-ai"
+version = "1.0.0"
+description = "Drone flood mapping with depth estimation, village risk ranking and depth-safe rescue routing"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Ahmad Faraz Khan" }]
+
+[tool.setuptools]
+packages = ["floodroute"]

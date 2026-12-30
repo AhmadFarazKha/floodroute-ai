@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloodRoute AI — drone flood map + safe rescue route</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:linear-gradient(135deg,#0d1b2a,#123a5c 55%,#0e5a4a);color:#f0f6fc;min-height:100vh}
+  header{padding:28px 22px 8px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  h1{margin:0;font-size:clamp(26px,4vw,42px)}
+  .sub{color:#7dd3fc;margin-top:6px}
+  select{font-size:16px;padding:9px 12px;border-radius:10px;border:0}
+  main{padding:18px 22px 34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px}
+  .big{font-size:34px;font-weight:800;color:#4ade80}
+  .warn{color:#fbbf24}.bad{color:#f87171}
+  img{width:100%;border-radius:12px}
+  .wide{grid-column:1/-1}
+  a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 data-i18n="title"></h1><div class="sub" data-i18n="sub"></div></div>
+  <select id="lang" aria-label="Language">
+    <option value="en">English</option><option value="ur">اردو</option>
+    <option value="ar">العربية</option><option value="zh">中文</option>
+  </select>
+</header>
+<main>
+  <div class="card"><div data-i18n="f1"></div><div class="big">0.911</div><div data-i18n="f1note"></div></div>
+  <div class="card"><div data-i18n="area"></div><div class="big">0.772 km²</div><div data-i18n="areanote"></div></div>
+  <div class="card"><div data-i18n="safe"></div><div class="big">0.571 m</div><div data-i18n="safenote"></div></div>
+  <div class="card"><div data-i18n="naive"></div><div class="big bad">2.183 m</div><div data-i18n="naivenote"></div></div>
+  <div class="card wide"><h2 data-i18n="map"></h2><img src="outputs/flood_map.png" alt="Flood map"></div>
+  <div class="card wide"><h2 data-i18n="risk"></h2><img src="outputs/village_risk.png" alt="Village risk"></div>
+  <div class="card wide"><span data-i18n="honest"></span>
+    <a href="https://github.com/AhmadFarazKha/floodroute-ai">GitHub</a> · Ahmad Faraz Khan</div>
+</main>
+<script>
+const T={
+en:{title:"FloodRoute AI",sub:"Drone flood map + safe rescue route (synthetic survey demo)",f1:"Water detection F1",f1note:"Precision 0.981 · Recall 0.850 · depth error 0.074 m",area:"Flooded area found",areanote:"1.2 km of road under water",safe:"Safe truck route: deepest water",safenote:"1,125 m drive + 275 m boat last stretch to Riverside",naive:"Naive dry-map route: deepest water",naivenote:"Same start and goal, ignoring the flood",map:"Flood map + safe route",risk:"Village rescue priority",honest:"Honest note: seeded synthetic survey; detector works from simulated spectral bands, never from the hidden truth."},
+ur:{title:"فلڈ روٹ AI",sub:"ڈرون سیلابی نقشہ + محفوظ ریسکیو راستہ (مصنوعی سروے ڈیمو)",f1:"پانی کی شناخت F1",f1note:"درستگی 0.981 · یادداشت 0.850 · گہرائی کی غلطی 0.074 میٹر",area:"سیلاب زدہ رقبہ",areanote:"1.2 کلومیٹر سڑک پانی میں",safe:"محفوظ ٹرک راستہ: سب سے گہرا پانی",safenote:"1,125 میٹر ڈرائیو + 275 میٹر کشتی کا آخری حصہ",naive:"عام خشک نقشے کا راستہ: سب سے گہرا پانی",naivenote:"وہی آغاز و منزل، سیلاب کو نظر انداز کر کے",map:"سیلابی نقشہ + محفوظ راستہ",risk:"گاؤں ریسکیو ترجیح",honest:"ایماندارانہ نوٹ: مصنوعی سروے؛ شناخت نقلی بینڈز سے ہوتی ہے، چھپی سچائی سے نہیں۔"},
+ar:{title:"FloodRoute AI",sub:"خريطة فيضان بالطائرة المسيّرة + مسار إنقاذ آمن (عرض اصطناعي)",f1:"دقة اكتشاف الماء F1",f1note:"الدقة 0.981 · الاستدعاء 0.850 · خطأ العمق 0.074 م",area:"المساحة المغمورة",areanote:"1.2 كم من الطرق تحت الماء",safe:"مسار الشاحنة الآمن: أعمق ماء",safenote:"قيادة 1,125 م + 275 م بالقارب في الجزء الأخير",naive:"المسار العادي: أعمق ماء",naivenote:"نفس البداية والهدف مع تجاهل الفيضان",map:"خريطة الفيضان + المسار الآمن",risk:"أولوية إنقاذ القرى",honest:"ملاحظة صادقة: مسح اصطناعي؛ الاكتشاف من نطاقات محاكاة وليس من الحقيقة المخفية."},
+zh:{title:"FloodRoute AI",sub:"无人机洪水地图 + 安全救援路线（合成演示）",f1:"水体检测 F1",f1note:"精确率 0.981 · 召回率 0.850 · 深度误差 0.074 米",area:"发现的淹没面积",areanote:"1.2 公里道路被淹",safe:"安全卡车路线：最深水位",safenote:"行驶 1,125 米 + 最后 275 米乘船",naive:"普通干地图路线：最深水位",naivenote:"相同起终点，忽略洪水",map:"洪水地图 + 安全路线",risk:"村庄救援优先级",honest:"诚实说明：合成调查；检测来自模拟光谱波段，而非隐藏真相。"}};
+const sel=document.getElementById('lang');
+function apply(l){document.documentElement.lang=l;document.documentElement.dir=(l==='ur'||l==='ar')?'rtl':'ltr';
+ document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=T[l][e.dataset.i18n]);
+ sel.value=l;localStorage.setItem('floodroute-lang',l);}
+sel.onchange=()=>apply(sel.value);
+apply(localStorage.getItem('floodroute-lang')||'en');
+</script>
+</body>
+</html>

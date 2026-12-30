@@ -1,0 +1,2 @@
+# Zero runtime dependencies - pure Python standard library.
+# Pillow + ffmpeg only to rebuild charts/videos (scripts/).
